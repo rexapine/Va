@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sevkiyat Paneli" />
+  <meta name="theme-color" content="#111b21" />
+  <title>Sevkiyat Paneli</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-dark font-normal">
+  <div id="app" class="app-shell">
+    <header class="app-header" id="appHeader">
+      <div class="header-spacer" aria-hidden="true"></div>
+      <div class="header-center">
+        <h1 class="app-title" id="appTitle">Sevkiyat paneli</h1>
+        <div class="app-subtitle" id="headerUserName" hidden></div>
+      </div>
+      <button type="button" class="profile-btn" id="profileMenuBtn" aria-label="Profil menüsü">
+        <img id="headerAvatarImg" class="avatar-img" alt="Profil fotoğrafı" hidden />
+        <span id="headerAvatarFallback" class="avatar-fallback">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="profilePopover" class="profile-popover" hidden>
+      <button type="button" class="popover-item" id="openProfileBtn">
+        <span>Profilim</span>
+        <span class="popover-avatar">
+          <img id="popoverAvatarImg" class="avatar-img" alt="" hidden />
+          <span id="popoverAvatarFallback" class="avatar-fallback-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20a7 7 0 0 1 14 0"></path>
+            </svg>
+          </span>
+        </span>
+      </button>
+      <div class="popover-divider"></div>
+      <button type="button" class="popover-item" id="openSettingsBtn">
+        <span>Ayarlar</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <main id="mainContent" class="main-content" role="main">
+      <div class="boot-loading" id="bootLoading">Yükleniyor…</div>
+    </main>
+
+    <div id="multiActionBar" class="multi-action-bar" hidden></div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Ana gezinme">
+      <button type="button" class="nav-tab" data-tab="rotalar">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="19" r="3"></circle>
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+            <circle cx="18" cy="5" r="3"></circle>
+          </svg>
+        </span>
+        <span class="nav-label">Rotalar</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="notlar">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path>
+            <path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path>
+            <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Notlar</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="siparis">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Sipariş</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="gunSonu">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="M12 11h4"></path><path d="M12 16h4"></path>
+            <path d="M8 11h.01"></path><path d="M8 16h.01"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Gün Sonu</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="prim">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path>
+            <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path>
+            <path d="M4 18v3"></path><path d="M8 14v7"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Prim</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="kayitlar">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+            <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 12h4"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Kayıtlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlayRoot"></div>
+  <input type="file" id="restoreFileInput" accept="application/json,.json" hidden />
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
